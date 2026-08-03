@@ -1,0 +1,18 @@
+# Video files -- input/output media, not source
+*.mp4
+*.mov
+*.mkv
+*.avi
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Generated example artifacts (large, regeneratable -- see each
+# build_out/README or the sibling *.md spec for how to regenerate)
+robustness_ranking/build_out/example_input/
+robustness_ranking/build_out/example_report/
+
+# OS cruft
+.DS_Store

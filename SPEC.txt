@@ -1,0 +1,137 @@
+I am building a camera-capture watermark benchmark.
+
+I currently have hundreds of 1-4 second MP4 videos:
+
+~/Documents/sample_video/synthetic_videos/videos
+
+I want to concatenate them into a single master benchmark video while inserting a synchronization marker between every clip.
+
+The goal is that after recording this master video with an iPhone camera, I can automatically detect the sync markers and split the captured recording back into the original clips with high reliability.
+
+Design and implement a Python program that does this.
+
+Requirements
+============
+
+1. Input
+--------
+- Read every MP4 in a directory.
+- Sort filenames naturally.
+- All clips are 1920x1080, 30 fps, and most of them 4 seconds.
+- Support hundreds or thousands of clips.
+
+2. Synchronization Marker
+-------------------------
+Insert a short marker between every pair of clips.
+
+The marker should be extremely easy to detect after:
+
+- camera capture
+- H.264 compression
+- slight blur
+- exposure changes
+- white balance changes
+- autofocus
+- perspective distortion
+
+I want your recommendation for the best marker.
+
+Candidates include:
+- alternating black/white frames
+- checkerboard
+- QR code
+- ArUco marker
+- AprilTag
+- custom high-contrast pattern
+
+Choose whichever is most robust and explain why.
+
+The marker at least should last roughly 200–300 ms. More if it increases detection
+
+3. Output
+---------
+Produce
+
+master.mp4
+
+containing
+
+Clip1
+SYNC
+Clip2
+SYNC
+Clip3
+...
+
+4. Metadata
+-----------
+Generate metadata.json
+
+Example:
+
+[
+  {
+    "index": 1
+    "filename":"clip_000001.mp4",
+    "video_type": "checkerboard"
+    "start_time":0,
+    "end_time":4
+  },
+  {
+    "index": 2
+    "filename":"clip_000002.mp4",
+    "video_type": "checkerboard"
+    "start_time":6,
+    "end_time":10
+  }
+]
+
+Include:
+- index (clip num)
+- filename
+- video type
+- start_time, end_time in seconds
+
+5. Constraints
+--------------
+- Preserve original quality.
+- Do not unnecessarily re-encode.
+- Keep implementation efficient for thousands of clips.
+- Avoid loading all videos into RAM.
+
+6. Detection
+------------
+Also implement a second Python script:
+
+detect_and_split.py
+
+Input:
+- camera_recording.mp4
+
+The script should:
+
+- detect every synchronization marker
+- automatically locate clip boundaries
+- split the recording into individual captured clips
+- save them into a capturerd with exact strucutre as in ~/Documents/sample_video/synthetic_videos/videos
+
+
+append captured to the original filename present in metadta and use that as the output name.
+
+
+8. Libraries
+------------
+
+Avoid heavy dependencies unless they significantly improve robustness.
+
+9. Explain the Design
+----------------------
+Before writing code, explain:
+
+- why you selected the synchronization marker
+- why it is robust under camera capture
+- how detection works
+- expected failure modes
+- possible improvements.
+
+Do not provide pseudocode—provide complete, runnable Python code.
